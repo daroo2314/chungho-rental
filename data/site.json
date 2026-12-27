@@ -1,0 +1,5 @@
+{
+  "_안내": "draft가 true이면 검토용 시안입니다. 공개 전 QA를 통과한 뒤 false로 바꿉니다.",
+  "draft": true,
+  "formEndpoint": null
+}
