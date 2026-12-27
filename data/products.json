@@ -13,7 +13,7 @@
   },
   "products": [
     {
-      "id": "icetree-pli-ice", "name": "아이스트리 플리 얼음정수기", "model": "WI-60C90521M",
+      "id": "icetree-pli-ice", "image": { "src": "images/icetree-pli-ice.webp", "w": 456, "h": 560 }, "name": "아이스트리 플리 얼음정수기", "model": "WI-60C90521M",
       "method": "ro", "use": "home", "group": "ice", "functions": ["얼음", "냉수", "온수", "정수"],
       "widthMm": 290, "highlights": ["RO 멤브레인 필터", "하루 최대 얼음 750알"],
       "basePrice": 49900,
@@ -23,9 +23,9 @@
       "installFee": null, "ownership": null, "cancellation": null, "liability": null, "confirmed": false
     },
     {
-      "id": "the-m-ice", "name": "The M 얼음정수기", "model": "WI-37C90720N",
+      "id": "the-m-ice", "image": { "src": "images/the-m-ice.webp", "w": 316, "h": 560 }, "name": "The M 얼음정수기", "model": "WI-37C90720N",
       "method": "direct", "use": "home", "group": "ice", "functions": ["얼음", "냉수", "온수", "정수"],
-      "widthMm": 195, "highlights": ["폭 19.5cm", "하루 최대 얼음 770알"],
+      "widthMm": 195, "highlights": ["하루 최대 얼음 770알"],
       "basePrice": 45900,
       "segments": [{ "from": 1, "to": 15, "price": 20950 }, { "from": 16, "to": 72, "price": 41900 }],
       "contractMonths": 72, "mandatoryMonths": 72, "totalCost": 2702550, "retailPrice": null,
@@ -33,7 +33,7 @@
       "installFee": null, "ownership": null, "cancellation": null, "liability": null, "confirmed": false
     },
     {
-      "id": "sanita-hotcold", "name": "SANITA 냉온정수기", "model": "WP-60C90520M",
+      "id": "sanita-hotcold", "image": { "src": "images/sanita-hotcold.webp", "w": 339, "h": 560 }, "name": "SANITA 냉온정수기", "model": "WP-60C90520M",
       "method": "ro", "use": "home", "group": "hotcold", "functions": ["냉수", "온수", "정수"],
       "widthMm": 290, "highlights": ["RO 멤브레인 필터", "냉수 UV살균"],
       "basePrice": 37900,
@@ -43,9 +43,9 @@
       "installFee": null, "ownership": null, "cancellation": null, "liability": null, "confirmed": false
     },
     {
-      "id": "lovelytree-hotcold", "name": "뉴 러블리트리 냉온정수기", "model": "WP-50C90621N",
+      "id": "lovelytree-hotcold", "image": { "src": "images/lovelytree-hotcold.webp", "w": 359, "h": 560 }, "name": "뉴 러블리트리 냉온정수기", "model": "WP-50C90621N",
       "method": "direct", "use": "home", "group": "hotcold", "functions": ["냉수", "온수", "정수"],
-      "widthMm": 180, "highlights": ["폭 18cm", "전기분해살균"],
+      "widthMm": 180, "highlights": ["전기분해살균"],
       "basePrice": 36900,
       "segments": [{ "from": 1, "to": 6, "price": 13450 }, { "from": 7, "to": 72, "price": 26900 }],
       "contractMonths": 72, "mandatoryMonths": 72, "totalCost": 1856100, "retailPrice": null,
@@ -53,7 +53,7 @@
       "installFee": null, "ownership": null, "cancellation": null, "liability": null, "confirmed": false
     },
     {
-      "id": "basic-s", "name": "일반정수기 S", "model": "WP-40C60000M",
+      "id": "basic-s", "image": { "src": "images/basic-s.webp", "w": 396, "h": 560 }, "name": "일반정수기 S", "model": "WP-40C60000M",
       "method": "ro", "use": "home", "group": "pure", "functions": ["정수"],
       "widthMm": 180, "highlights": ["RO 멤브레인 필터", "정수 탱크 3.4L"],
       "basePrice": 19900,
@@ -63,9 +63,9 @@
       "installFee": null, "ownership": null, "cancellation": null, "liability": null, "confirmed": false
     },
     {
-      "id": "mini-pure", "name": "미니 정수기", "model": "WP-42C60600N",
+      "id": "mini-pure", "image": { "src": "images/mini-pure.webp", "w": 389, "h": 560 }, "name": "미니 정수기", "model": "WP-42C60600N",
       "method": "direct", "use": "home", "group": "pure", "functions": ["정수"],
-      "widthMm": 105, "highlights": ["폭 10.5cm", "전기분해살균"],
+      "widthMm": 105, "highlights": ["전기분해살균"],
       "basePrice": 19900,
       "segments": [{ "from": 1, "to": 3, "price": 0 }, { "from": 4, "to": 15, "price": 9900 }, { "from": 16, "to": 72, "price": 16900 }],
       "contractMonths": 72, "mandatoryMonths": 72, "totalCost": 1082100, "retailPrice": null,
@@ -73,7 +73,7 @@
       "installFee": null, "ownership": null, "cancellation": null, "liability": null, "confirmed": false
     },
     {
-      "id": "super-icetree", "name": "슈퍼 아이스트리 얼음정수기", "model": "WI-80S9P520M",
+      "id": "super-icetree", "image": { "src": "images/super-icetree.webp", "w": 214, "h": 560 }, "name": "슈퍼 아이스트리 얼음정수기", "model": "WI-80S9P520M",
       "method": "ro", "use": "large", "group": "ice", "functions": ["얼음", "냉수", "온수", "정수"],
       "widthMm": 430, "highlights": ["하루 최대 제빙 20kg", "얼음 저장 4kg", "RO 멤브레인 필터"],
       "basePrice": 61900,
@@ -83,7 +83,7 @@
       "installFee": null, "ownership": null, "cancellation": null, "liability": null, "confirmed": false
     },
     {
-      "id": "super-tree", "name": "슈퍼 트리 냉온정수기", "model": "WP-80S9P510M",
+      "id": "super-tree", "image": { "src": "images/super-tree.webp", "w": 162, "h": 560 }, "name": "슈퍼 트리 냉온정수기", "model": "WP-80S9P510M",
       "method": "ro", "use": "large", "group": "hotcold", "functions": ["냉수", "온수", "정수"],
       "widthMm": 430, "highlights": ["정수 탱크 24L", "냉수 UV살균", "RO 멤브레인 필터"],
       "basePrice": 53900,

@@ -1,4 +1,5 @@
 "use strict";
+document.documentElement.classList.remove("no-js");
 
 const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
@@ -14,10 +15,10 @@ const AREAS = [
   "경북", "경남", "대구", "부산", "울산", "제주"
 ];
 const HERO = {
-  switch: "정수기 약정이 끝나가시나요? 교체 비용부터 비교해 드립니다",
-  b2b: "학교·관공서 정수기, 현장 확인 후 견적서를 보내드립니다",
-  flyer: "RO와 직수, 우리 집에 맞는 정수기를 골라 드립니다",
-  local: "정수기 렌탈 상담, 전문 담당자가 직접 해 드립니다"
+  switch: "정수기 약정 끝나셨나요?\n교체 비용부터 비교해 보세요",
+  b2b: "학교·관공서 정수기,\n비교견적서 보내드립니다",
+  flyer: "RO와 직수,\n우리 집에는 뭐가 맞을까요?",
+  local: "정수기 렌탈,\n전문 담당자와 바로 상담하세요"
 };
 
 let site = { draft: true, formEndpoint: null };
@@ -72,6 +73,13 @@ function heroTitle() {
   if (key) $("#hero-title").textContent = HERO[key];
 }
 
+/* 제품 사진. 불러오지 못하면 도형으로 바꾼다. */
+function photo(p) {
+  if (!p.image) return h("div", { class: "shot" }, drawing(p));
+  const img = h("img", { src: p.image.src, width: p.image.w, height: p.image.h, alt: `${p.name} 제품 사진`, loading: "lazy", decoding: "async" });
+  img.addEventListener("error", () => img.replaceWith(drawing(p)), { once: true });
+  return h("div", { class: "shot" }, img);
+}
 function drawing(p) {
   const tall = p.use === "large";
   const w = Math.round(p.widthMm / (tall ? 12 : 5.6));
@@ -124,10 +132,10 @@ function priceBlock(p) {
 
 function card(p) {
   return h("article", { class: "card", "data-id": p.id, "data-method": p.method },
+    photo(p),
     h("div", { class: "card-head" },
       h("div", {}, h("span", { class: `tag ${p.method}` }, p.method === "ro" ? "RO" : "직수"),
-        h("h3", {}, p.name), h("p", { class: "model" }, p.model), h("p", { class: "model" }, p.functions.join("·"))),
-      drawing(p)),
+        h("h3", {}, p.name), h("p", { class: "model" }, p.model), h("p", { class: "model" }, `${p.functions.join("·")} / 폭 ${p.widthMm / 10}cm`))),
     h("div", { class: "highs" }, p.highlights.map(t => h("span", {}, t)), p.confirmed || data.basicInfoConfirmed ? null : mark("예시")),
     priceBlock(p),
     h("p", { class: "duty" }, h("strong", {}, `의무사용 ${p.mandatoryMonths}개월`), ` · ${p.careType}`),
@@ -149,10 +157,26 @@ const visible = () => data.products.filter(p => (site.draft || p.confirmed)
 function render() {
   const items = visible();
   const shown = expanded ? items : items.slice(0, 4);
-  $("#product-list").replaceChildren(...shown.map(card));
+  const cards = shown.map(card);
+  cards.forEach((c, i) => c.style.setProperty("--i", i % 4));
+  $("#product-list").replaceChildren(...cards);
+  reveal(cards);
   $("#product-count").textContent = items.length ? `${items.length}개 제품` : "맞는 제품을 상담으로 안내해 드립니다.";
   $("#more").hidden = items.length <= shown.length;
   $$(".chip").forEach(c => c.setAttribute("aria-pressed", String(c.dataset.filter === filter)));
+}
+/* 화면에 들어오면 한 번만 나타난다. 지원하지 않으면 바로 보여준다. */
+const seen = "IntersectionObserver" in window ? new IntersectionObserver(es => es.forEach(e => {
+  if (e.isIntersecting) { e.target.classList.add("in"); seen.unobserve(e.target); }
+}), { rootMargin: "0px 0px -8% 0px" }) : null;
+function reveal(els) {
+  els.forEach(e => { e.classList.add("rise"); if (seen) seen.observe(e); else e.classList.add("in"); });
+}
+/* 물 흐름과 제품 움직임은 화면에 보일 때만 돌린다. */
+function playInView(els) {
+  if (!seen) return;
+  const io = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle("play", e.isIntersecting)));
+  els.forEach(e => io.observe(e));
 }
 function setFilter(f, u = null) { filter = f; use = u; expanded = false; if (data) render(); }
 
@@ -315,6 +339,8 @@ async function load(url) {
 async function start() {
   heroTitle();
   bind();
+  reveal($$(".sec > h2, .method, .event, .org-top, .steps"));
+  playInView($$(".flow-art, .stage"));
   try {
     [site, data] = await Promise.all([load("data/site.json"), load("data/products.json")]);
   } catch {
@@ -325,7 +351,13 @@ async function start() {
   data.products.filter(p => site.draft || p.confirmed).forEach(p => $("#f-product").append(h("option", { value: p.id }, `${p.name} (${p.method === "ro" ? "RO" : "직수"})`)));
   const c = data.cardPromotion;
   if (isLive(c.validUntil)) {
-    $("#card-benefit").replaceChildren(`전월 실적 ${won(c.minSpend / 10000)}만원 이상이면 월 최대 ${won(c.maxDiscount)}원 할인됩니다. ${c.validUntil}까지이며 카드별 조건이 다릅니다. 제품별 의무사용기간도 함께 확인해 주세요.`, ...(example(c.confirmed) || []));
+    const max = `월 최대 ${won(c.maxDiscount)}원 할인`;
+    const spend = `전월 실적 ${won(c.minSpend / 10000)}만원 이상`;
+    const ex = () => example(c.confirmed) || [];
+    $('[data-cardpromo="badge"]').replaceChildren(h("span", {}, `제휴카드, ${spend}`), h("strong", {}, max, ...ex()));
+    $('[data-cardpromo="strip"]').replaceChildren(max, ...ex());
+    $('[data-cardpromo="title"]').replaceChildren(`카드 할인 월 최대 ${won(c.maxDiscount)}원`, ...ex());
+    $("#card-benefit").textContent = `${spend}일 때 적용되고, ${c.validUntil.replace(/^(\d+)-0?(\d+)-0?(\d+)$/, "$1년 $2월 $3일")}에 끝납니다. 카드마다 조건이 다르니 의무사용기간과 함께 확인하세요.`;
   }
   $("#as-of").textContent = `· 가격 기준일 ${data.asOf}`;
   render();
