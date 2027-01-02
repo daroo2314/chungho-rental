@@ -349,6 +349,10 @@ async function start() {
   }
   if (!site.draft) $$("[data-draft]").forEach(e => e.remove());
   data.products.filter(p => site.draft || p.confirmed).forEach(p => $("#f-product").append(h("option", { value: p.id }, `${p.name} (${p.method === "ro" ? "RO" : "직수"})`)));
+  if (isLive(data.priceValidUntil)) {
+    $("#products-title").textContent = "할인 끝난 뒤 요금까지 비교하세요";
+    $("#products-sub").textContent = "월 요금과 총 렌탈비용을 제품마다 적어 두었습니다.";
+  }
   const c = data.cardPromotion;
   if (isLive(c.validUntil)) {
     const max = `월 최대 ${won(c.maxDiscount)}원 할인`;
